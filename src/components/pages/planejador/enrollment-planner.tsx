@@ -64,6 +64,8 @@ import { CustomOfferForm } from "./custom-offer-form";
 import { OffersList } from "./offers-list";
 import { GoalsList } from "./goals-list";
 import { PlannerResults } from "./planner-results";
+import { RoutineQuizDialog } from "./routine-quiz-dialog";
+import { applyRoutineAnswers } from "@/lib/shared/planner/routine-quiz";
 
 const message = (error: unknown) =>
   error instanceof Error ? error.message : "Não foi possível concluir a operação.";
@@ -1241,6 +1243,20 @@ function PlannerWorkspace() {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4 px-3 pb-4 sm:px-5 sm:pb-5">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted/50 p-3 text-sm">
+              <span className="text-muted-foreground">
+                Trabalha ou está fora da grade? Responda algumas perguntas e preenchemos para você.
+              </span>
+              <RoutineQuizDialog
+                goals={simulation.goals
+                  .filter(goal => !goal.completed)
+                  .map(goal => ({ code: goal.code, name: goal.name }))}
+                onApply={answers => {
+                  update(previous => applyRoutineAnswers(previous, answers));
+                  toast.success("Horários e limites preenchidos pelo quiz.");
+                }}
+              />
+            </div>
             <label className="flex items-center gap-2 text-sm">
               <Checkbox
                 checked={draft.settings.respectAvailability}

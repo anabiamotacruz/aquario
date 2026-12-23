@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Quiz de rotina no planejador** (#290): No card “Seus horários” do `/planejador`, o botão “Montar pelo quiz de rotina” abre um passo a passo (compromisso fixo com dias, horário e deslocamento; turnos possíveis e sábado; carga e distribuição das aulas; objetivo do período) que preenche os impedimentos e ajusta limites de cadeiras, carga horária, dias, ordenação e estratégia de progresso. Ofertas, prioridades e demais ajustes são mantidos, e tudo continua editável. A lógica fica na função pura `applyRoutineAnswers` (`src/lib/shared/planner/routine-quiz.ts`).
+
 ## [1.13.0] - 2026-11-22
 
 ### Added

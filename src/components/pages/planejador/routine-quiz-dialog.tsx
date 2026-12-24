@@ -71,7 +71,7 @@ function Choice({
       onClick={onSelect}
       className={cn(
         "w-full rounded-lg border px-3 py-2 text-left text-sm transition-colors",
-        selected ? "border-primary bg-primary/5" : "hover:bg-muted"
+        selected ? "border-primary bg-primary/10 font-medium ring-1 ring-primary" : "hover:bg-muted"
       )}
     >
       {children}
